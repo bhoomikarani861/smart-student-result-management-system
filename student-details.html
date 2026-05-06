@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Enter Student Details</h1>
+
+    <div class="form-section">
+
+        <input type="text"
+               id="usn"
+               placeholder="Enter USN">
+
+        <input type="text"
+               id="name"
+               placeholder="Enter Student Name">
+
+        <select id="semester">
+
+            <option value="">Select Semester</option>
+
+            <option value="1">1st Semester</option>
+            <option value="2">2nd Semester</option>
+            <option value="3">3rd Semester</option>
+            <option value="4">4th Semester</option>
+            <option value="5">5th Semester</option>
+            <option value="6">6th Semester</option>
+
+        </select>
+
+        <button onclick="goToSemesterPage()">
+            Continue
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function goToSemesterPage(){
+
+    let usn =
+        document.getElementById("usn").value;
+
+    let name =
+        document.getElementById("name").value;
+
+    let semester =
+        document.getElementById("semester").value;
+
+    if(!usn || !name || !semester){
+
+        alert("Please fill all details");
+
+        return;
+    }
+
+    localStorage.setItem("tempUSN", usn);
+
+    localStorage.setItem("tempName", name);
+
+    localStorage.setItem("tempSemester", semester);
+
+    window.location.href = `sem${semester}.html`;
+}
+
+</script>
+
+</body>
+</html>

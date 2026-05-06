@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2nd Semester</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h1>2nd Semester Marks Entry</h1>
+<div class="form-section">
+<input type="number" id="m1" placeholder="Mathematics Marks">
+<input type="number" id="m2" placeholder="Electronics and Engineering Marks">
+<input type="number" id="m3" placeholder="Introduction to C++ Marks">
+<input type="number" id="m4" placeholder="Chemistry Marks">
+<button onclick="saveStudent()">Generate Result</button>
+</div>
+</div>
+<script src="semester-common.js"></script>
+<script>
+const subjects=[
+"Mathematics",
+"Electronics and Engineering",
+"Introduction to C++",
+"Chemistry"
+];
+saveSemesterStudent(subjects,4);
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Student Dashboard</h1>
+
+    <div id="studentResult"></div>
+
+    <button onclick="logout()">
+        Logout
+    </button>
+
+</div>
+
+<script>
+
+let currentUser =
+    JSON.parse(localStorage.getItem("currentUser"));
+
+let students =
+    JSON.parse(localStorage.getItem("students")) || [];
+
+let student =
+    students.find(s =>
+
+        s.name.toLowerCase() ===
+        currentUser.username.toLowerCase()
+    );
+
+if(student){
+
+    let subjectsHTML = "";
+
+    student.marks.forEach(item => {
+
+        subjectsHTML += `
+
+            <tr>
+
+                <td>${item.subject}</td>
+
+                <td>${item.mark}</td>
+
+                <td>${item.grade}</td>
+
+            </tr>
+        `;
+    });
+
+    document.getElementById("studentResult")
+    .innerHTML = `
+
+        <h2>${student.name}</h2>
+
+        <p><strong>USN:</strong> ${student.usn}</p>
+
+        <p><strong>Semester:</strong>
+        ${student.semester}</p>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Subject</th>
+
+                    <th>Marks</th>
+
+                    <th>Grade</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                ${subjectsHTML}
+
+            </tbody>
+
+        </table>
+
+        <br>
+
+        <p><strong>Total:</strong>
+        ${student.total}</p>
+
+        <p><strong>Percentage:</strong>
+        ${student.percentage}%</p>
+
+        <p><strong>Overall Grade:</strong>
+        ${student.grade}</p>
+
+        <p><strong>Status:</strong>
+        ${student.status}</p>
+    `;
+}
+else{
+
+    document.getElementById("studentResult")
+    .innerHTML =
+        "<h2>No Result Found</h2>";
+}
+
+function logout(){
+
+    localStorage.removeItem("isLoggedIn");
+
+    localStorage.removeItem("currentUser");
+
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

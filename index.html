@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Student Result Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+
+        <h1>Smart Student Result Management System</h1>
+
+        <div>
+            <button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+    </div>
+
+    <div class="form-section">
+
+        <input type="text" id="usn" placeholder="Enter USN">
+
+<input type="text" id="name" placeholder="Enter Student Name">
+
+<select id="semester" onchange="loadSubjects()">
+
+    <option value="">Select Semester</option>
+
+    <option value="1">1st Semester</option>
+
+    <option value="2">2nd Semester</option>
+
+    <option value="3">3rd Semester</option>
+
+    <option value="4">4th Semester</option>
+
+    <option value="5">5th Semester</option>
+
+    <option value="6">6th Semester</option>
+
+</select>
+<div id="subjectsContainer" class="subjects-grid"></div>
+        <button onclick="addStudent()">Add Student</button>
+
+    </div>
+
+    <div class="search-box">
+
+        <input type="text"
+               id="search"
+               placeholder="Search by USN"
+               onkeyup="searchStudent()">
+
+    </div>
+
+    <table>
+
+        <thead>
+
+        <tr>
+            <th>USN</th>
+            <th>Name</th>
+            <th>Total</th>
+            <th>%</th>
+            <th>Grade</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        </thead>
+
+        <tbody id="studentTable"></tbody>
+
+    </table>
+
+    <div class="chart-container">
+
+        <canvas id="gradeChart"></canvas>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
