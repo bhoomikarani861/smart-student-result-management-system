@@ -28,3 +28,4 @@ A modern mini project built using HTML, CSS, JavaScript, Chart.js, and jsPDF.
 
 Username: admin
 Password: admin123
+Deployed:https://smart-student-result-management-system-yp3bw9bp3.vercel.app/login.html
