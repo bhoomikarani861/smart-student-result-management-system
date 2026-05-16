@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+  password String
+}
+
+model Student {
+  id         Int      @id @default(autoincrement())
+  usn        String   @unique
+  name       String
+  semester   String
+  percentage Float
+  grade      String
+  status     String
+  marks      Mark[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Mark {
+  id        Int     @id @default(autoincrement())
+  subject   String
+  mark      Int
+  grade     String
+  studentId Int
+  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
