@@ -14,16 +14,28 @@ model Admin {
 }
 
 model Student {
+  id        Int      @id @default(autoincrement())
+  usn       String   @unique
+  name      String
+  password  String   @default("student123") // Default password for students
+  results   Result[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Result {
   id         Int      @id @default(autoincrement())
-  usn        String   @unique
-  name       String
   semester   String
   percentage Float
   grade      String
   status     String
+  studentId  Int
+  student    Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
   marks      Mark[]
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
+
+  @@unique([studentId, semester])
 }
 
 model Mark {
@@ -31,6 +43,6 @@ model Mark {
   subject   String
   mark      Int
   grade     String
-  studentId Int
-  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  resultId  Int
+  result    Result  @relation(fields: [resultId], references: [id], onDelete: Cascade)
 }
