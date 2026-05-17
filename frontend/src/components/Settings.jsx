@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import { Lock, Save } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const Settings = () => {
   const [oldPassword, setOldPassword] = useState('');
@@ -23,7 +24,7 @@ const Settings = () => {
     const toastId = toast.loading('Updating password...');
 
     try {
-      await axios.post('http://localhost:5005/api/admin/password', { oldPassword, newPassword }, { headers });
+      await axios.post(`${API_BASE_URL}/api/admin/password`, { oldPassword, newPassword }, { headers });
       toast.success('Password updated successfully!', { id: toastId });
       setOldPassword('');
       setNewPassword('');

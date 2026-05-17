@@ -3,6 +3,7 @@ import axios from 'axios';
 import toast from 'react-hot-toast';
 import Papa from 'papaparse';
 import { Trash2, Edit, Download, FileSpreadsheet, Eye, Upload, ChevronLeft, ChevronRight } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const StudentList = ({ students, setFormData, setView, setSelectedStudent, handleDelete, downloadPDF, fetchStudents }) => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -106,7 +107,7 @@ const StudentList = ({ students, setFormData, setView, setSelectedStudent, handl
             marks: [] // Basic bulk import without subject breakdown for speed
           }));
 
-          await axios.post('http://localhost:5005/api/students/bulk', { students: parsedStudents }, { headers });
+          await axios.post(`${API_BASE_URL}/api/students/bulk`, { students: parsedStudents }, { headers });
           toast.success(`Bulk import successful!`, { id: toastId });
           if (fetchStudents) fetchStudents();
         } catch (err) {

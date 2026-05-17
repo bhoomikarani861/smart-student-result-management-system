@@ -6,6 +6,7 @@ import { Line } from 'react-chartjs-2';
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend } from 'chart.js';
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
+import { API_BASE_URL } from '../config';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
@@ -29,7 +30,7 @@ const StudentDashboard = ({ setToken }) => {
       // Let's find the student by USN stored in localStorage or decoded from token.
       // Actually, when student logs in, we can store `usn` in localStorage.
       const storedUsn = localStorage.getItem('usn');
-      const res = await axios.get('http://localhost:5005/api/students', { headers });
+      const res = await axios.get(`${API_BASE_URL}/api/students`, { headers });
       const currentStudent = res.data.find(s => s.usn === storedUsn);
       if (currentStudent) {
         setStudent(currentStudent);

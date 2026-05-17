@@ -11,6 +11,7 @@ import StudentForm from './StudentForm';
 import Overview from './Overview';
 import StudentProfile from './StudentProfile';
 import Settings from './Settings';
+import { API_BASE_URL } from '../config';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -40,7 +41,7 @@ const Dashboard = ({ setToken }) => {
   const fetchStudents = async () => {
     setLoading(true);
     try {
-      const res = await axios.get('http://localhost:5005/api/students', { headers });
+      const res = await axios.get(`${API_BASE_URL}/api/students`, { headers });
       setStudents(res.data);
     } catch (err) {
       if(err.response?.status === 401) setToken(null);
@@ -107,10 +108,10 @@ const Dashboard = ({ setToken }) => {
     
     try {
       if (formData.id) {
-        await axios.put(`http://localhost:5005/api/students/${formData.id}`, payload, { headers });
+        await axios.put(`${API_BASE_URL}/api/students/${formData.id}`, payload, { headers });
         toast.success('Result updated successfully!', { id: toastId });
       } else {
-        await axios.post('http://localhost:5005/api/students', payload, { headers });
+        await axios.post(`${API_BASE_URL}/api/students`, payload, { headers });
         toast.success('Result added successfully!', { id: toastId });
       }
       fetchStudents();
@@ -127,7 +128,7 @@ const Dashboard = ({ setToken }) => {
     
     const toastId = toast.loading('Deleting student...');
     try {
-      await axios.delete(`http://localhost:5005/api/students/${id}`, { headers });
+      await axios.delete(`${API_BASE_URL}/api/students/${id}`, { headers });
       toast.success('Student deleted successfully', { id: toastId });
       fetchStudents();
     } catch (err) {

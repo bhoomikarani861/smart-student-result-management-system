@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { User, Lock, Loader2, BookOpen, GraduationCap, ShieldCheck, Users } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const Login = ({ setToken }) => {
   const [role, setRole] = useState('admin'); // 'admin' or 'student'
@@ -15,11 +16,11 @@ const Login = ({ setToken }) => {
     setError('');
     try {
       if (role === 'admin') {
-        const res = await axios.post('http://localhost:5005/api/login', { username, password });
+        const res = await axios.post(`${API_BASE_URL}/api/login`, { username, password });
         localStorage.setItem('role', 'admin');
         setToken(res.data.token);
       } else {
-        const res = await axios.post('http://localhost:5005/api/student-login', { usn: username.toUpperCase(), password });
+        const res = await axios.post(`${API_BASE_URL}/api/student-login`, { usn: username.toUpperCase(), password });
         localStorage.setItem('role', 'student');
         localStorage.setItem('usn', res.data.usn);
         setToken(res.data.token);
